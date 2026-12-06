@@ -1,0 +1,25 @@
+
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+**/packages/
+*.user
+*.suo
+*.dtbcache.json
+
+# Local databases
+**/App_Data/
+*.mdf
+*.ldf
+
+# User uploads
+**/Uploads/
+
+# Secrets and temporary files
+.env
+.env.*
+*.pfx
+*.publishsettings
+*.tmp
+*.bak

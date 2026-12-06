@@ -1,0 +1,270 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="moprofmaster.master.cs" Inherits="moproff.moprofmaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>MoProf - Private Tutor Platform</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="MoProf private tutor platform Mauritius" name="keywords">
+    <meta content="MoProf helps students find private tutors in Mauritius" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            padding: 25px 13px !important;
+            transition: 0.3s;
+            color: #120F2D !important;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #2878EB !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #2878EB !important;
+        }
+
+        .navbar-nav .logout-link {
+            color: #dc3545 !important;
+        }
+
+        .navbar-nav .logout-link:hover {
+            color: #b02a37 !important;
+        }
+
+        .navbar-brand h1 {
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav .nav-link {
+                padding: 10px 15px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+        <!-- Topbar Start -->
+        <div class="container-fluid bg-dark">
+            <div class="row py-2 px-lg-5">
+                <div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
+                    <div class="d-inline-flex align-items-center text-white">
+                        <small><i class="fa fa-phone-alt mr-2"></i>+12345678</small>
+                        <small class="px-3">|</small>
+                        <small><i class="fa fa-envelope mr-2"></i>Moprof@gmail.com</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center text-lg-right">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="text-white px-2" href="#">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="text-white px-2" href="#">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a class="text-white px-2" href="#">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a class="text-white px-2" href="#">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="text-white pl-2" href="#">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
+
+        <!-- Navbar Start -->
+        <div class="container-fluid p-0">
+            <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0 px-lg-5">
+                <a href="default.aspx" class="navbar-brand ml-lg-3">
+                    <h1 class="m-0 text-uppercase text-primary">
+                        <i class="fa fa-book-reader mr-3"></i>MoProf
+                    </h1>
+                </a>
+
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto py-0">
+
+                        <a href="default.aspx" class="nav-item nav-link active">Home</a>
+
+                        <!-- Guest Links -->
+                        <asp:PlaceHolder ID="phGuest" runat="server">
+                            <a href="StudentRegister.aspx" class="nav-item nav-link">Student Register</a>
+                            <a href="TutorRegister.aspx" class="nav-item nav-link">Tutor Register</a>
+                            <a href="Login.aspx" class="nav-item nav-link">Login</a>
+                            <a href="ViewTutors.aspx" class="nav-item nav-link">View Tutors</a>
+                        </asp:PlaceHolder>
+
+                        <!-- Student Links -->
+                        <asp:PlaceHolder ID="phStudent" runat="server">
+                            <a href="StudentDashboard.aspx" class="nav-item nav-link">Dashboard</a>
+                            <a href="ViewTutors.aspx" class="nav-item nav-link">View Tutors</a>
+                            <a href="ViewAnnouncements.aspx" class="nav-item nav-link">Announcements</a>
+                            <a href="MyReservations.aspx" class="nav-item nav-link">Reservations</a>
+                            <a href="AddRecommendation.aspx" class="nav-item nav-link">Recommendation</a>
+                            <a href="Logout.aspx" class="nav-item nav-link logout-link">Logout</a>
+                        </asp:PlaceHolder>
+
+                        <!-- Tutor Links -->
+                        <asp:PlaceHolder ID="phTutor" runat="server">
+                            <a href="TutorDashboard.aspx" class="nav-item nav-link">Dashboard</a>
+                            <a href="CreateSubject.aspx" class="nav-item nav-link">Create Subject</a>
+                            <a href="ManageSubjects.aspx" class="nav-item nav-link">Manage Subjects</a>
+                            <a href="ViewBookings.aspx" class="nav-item nav-link">Bookings</a>
+                            <a href="EnrolledStudents.aspx" class="nav-item nav-link">Students</a>
+                            <a href="ViewAnnouncements.aspx" class="nav-item nav-link">Announcements</a>
+                            <a href="Logout.aspx" class="nav-item nav-link logout-link">Logout</a>
+                        </asp:PlaceHolder>
+
+                        <!-- Admin Links -->
+                        <asp:PlaceHolder ID="phAdmin" runat="server">
+                            <a href="AdminDashboard.aspx" class="nav-item nav-link">Dashboard</a>
+                            <a href="ViewUsers.aspx" class="nav-item nav-link">View Users</a>
+                            <a href="TutorApprovals.aspx" class="nav-item nav-link">Tutor Approvals</a>
+                            <a href="ManageData.aspx" class="nav-item nav-link">Manage Data</a>
+                            <a href="Analytics.aspx" class="nav-item nav-link">Analytics</a>
+                            <a href="Logout.aspx" class="nav-item nav-link logout-link">Logout</a>
+                        </asp:PlaceHolder>
+
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <!-- Navbar End -->
+
+        <main id="main">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Footer Start -->
+        <div class="container-fluid position-relative overlay-top bg-dark text-white-50 py-5" style="margin-top: 90px;">
+            <div class="container mt-5 pt-5">
+                <div class="row">
+                    <div class="col-md-6 mb-5">
+                        <a href="default.aspx" class="navbar-brand">
+                            <h1 class="mt-n2 text-uppercase text-white">
+                                <i class="fa fa-book-reader mr-3"></i>MoProf
+                            </h1>
+                        </a>
+                        <p class="m-0">
+                            MoProf is an online platform that helps students in Mauritius find private tutors based on subject, district, availability and teaching experience.
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 mb-5">
+                        <h3 class="text-white mb-4">MoProf Platform</h3>
+                        <p class="m-0">
+                            Students can search tutors, reserve seats, make payments and recommend tutors. Tutors can manage subjects, bookings and announcements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-5">
+                        <h3 class="text-white mb-4">Get In Touch</h3>
+                        <p><i class="fa fa-map-marker-alt mr-2"></i>Port Louis, Mauritius</p>
+                        <p><i class="fa fa-phone-alt mr-2"></i>12345678</p>
+                        <p><i class="fa fa-envelope mr-2"></i>Moprof@gmail.com</p>
+                        <div class="d-flex justify-content-start mt-4">
+                            <a class="text-white mr-4" href="#"><i class="fab fa-2x fa-twitter"></i></a>
+                            <a class="text-white mr-4" href="#"><i class="fab fa-2x fa-facebook-f"></i></a>
+                            <a class="text-white mr-4" href="#"><i class="fab fa-2x fa-linkedin-in"></i></a>
+                            <a class="text-white" href="#"><i class="fab fa-2x fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-5">
+                        <h3 class="text-white mb-4">Subjects</h3>
+                        <div class="d-flex flex-column justify-content-start">
+                            <a class="text-white-50 mb-2" href="default.aspx"><i class="fa fa-angle-right mr-2"></i>Maths</a>
+                            <a class="text-white-50 mb-2" href="default.aspx"><i class="fa fa-angle-right mr-2"></i>Physics</a>
+                            <a class="text-white-50 mb-2" href="default.aspx"><i class="fa fa-angle-right mr-2"></i>Chemistry</a>
+                            <a class="text-white-50 mb-2" href="default.aspx"><i class="fa fa-angle-right mr-2"></i>English</a>
+                            <a class="text-white-50" href="default.aspx"><i class="fa fa-angle-right mr-2"></i>French</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-5">
+                        <h3 class="text-white mb-4">Quick Links</h3>
+                        <div class="d-flex flex-column justify-content-start">
+                            <a class="text-white-50 mb-2" href="default.aspx"><i class="fa fa-angle-right mr-2"></i>Home</a>
+                            <a class="text-white-50 mb-2" href="ViewTutors.aspx"><i class="fa fa-angle-right mr-2"></i>View Tutors</a>
+                            <a class="text-white-50 mb-2" href="StudentRegister.aspx"><i class="fa fa-angle-right mr-2"></i>Student Register</a>
+                            <a class="text-white-50 mb-2" href="TutorRegister.aspx"><i class="fa fa-angle-right mr-2"></i>Tutor Register</a>
+                            <a class="text-white-50" href="Login.aspx"><i class="fa fa-angle-right mr-2"></i>Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid bg-dark text-white-50 border-top py-4" style="border-color: rgba(256, 256, 256, .1) !important;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-left mb-3 mb-md-0">
+                        <p class="m-0">
+                            Copyright &copy; <a class="text-white" href="default.aspx">MoProf</a>. All Rights Reserved.
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 text-center text-md-right">
+                        <p class="m-0">Designed for MoProf Web Application Development Coursework</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary rounded-0 btn-lg-square back-to-top">
+            <i class="fa fa-angle-double-up"></i>
+        </a>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/counterup/counterup.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+
+    </form>
+
+</body>
+
+</html>
